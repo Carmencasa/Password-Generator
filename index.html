@@ -1,0 +1,68 @@
+
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PassForge | Password Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main class="container">
+        <header class="header">
+            <div class="logo">P</div>
+            <span class="brand">PassForge</span>
+        </header>
+
+        <section class="hero">
+            <span class="tag">PASSWORD GENERATOR</span>
+            <h1>Create strong.<br><span>Stay secure.</span></h1>
+            <p>Generate secure and random passwords in seconds.</p>
+        </section>
+
+        <section class="generator">
+            <label class="section-label">YOUR PASSWORD</label>
+
+            <div class="password-box">
+                <input type="text" id="password" value="Click generate to start" readonly>
+                <button id="copyBtn" class="copy-btn" type="button">Copy</button>
+            </div>
+
+            <div class="strength">
+                <span>Security strength</span>
+                <span id="strengthText">Waiting...</span>
+            </div>
+            <div class="strength-bar">
+                <div id="strengthFill"></div>
+            </div>
+
+            <div class="length-header">
+                <label for="length">Password length</label>
+                <span id="lengthValue">16</span>
+            </div>
+
+            <input type="range" id="length" min="8" max="64" value="16">
+
+            <div class="options">
+                <label><input type="checkbox" id="uppercase" checked> Uppercase letters (A-Z)</label>
+                <label><input type="checkbox" id="lowercase" checked> Lowercase letters (a-z)</label>
+                <label><input type="checkbox" id="numbers" checked> Numbers (0-9)</label>
+                <label><input type="checkbox" id="symbols"> Symbols (!@#$)</label>
+            </div>
+
+            <button id="generateBtn" class="generate-btn" type="button">
+                Generate password <span>→</span>
+            </button>
+        </section>
+
+        <footer>
+            <p>PassForge · Built for better digital security</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
